@@ -72,6 +72,10 @@ class PamInAppToastInstrumentedTest {
         }
     }
 
+    @Test fun onlyAndroid13AndLaterConfirmCopiesThemselves() {
+        assertEquals(listOf(false, false, true, true), listOf(24, 32, 33, 36).map(::systemConfirmsCopy))
+    }
+
     @Test fun anAccentStripAddsItsLayer() = withActivity { activity ->
         main { PamInAppToast.show(activity, spec(fitContent = false, accentWidthDp = 5f)) { _, _ -> Typeface.DEFAULT } }
         val card = awaitCard(activity)

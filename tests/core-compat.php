@@ -19,6 +19,12 @@ $assert(
         && ($toastPayload['accentColor'] ?? null) === 0xFF69C779,
     'Toast::message must send the in-app toast contract.',
 );
+$assert(!isset($toastPayload['copyConfirmation']), 'A regular toast carries no copy flag.');
+\Pam\Native\Toast\Toast::message('Link copied', copyConfirmation: true);
+$assert(
+    (\Pam\Native\Internal\Wire::decodeMap(TestDiagnostics::$typedCall['payload'] ?? '')['copyConfirmation'] ?? null) === true,
+    'A copy confirmation is flagged for the host.',
+);
 \Pam\Native\UI\Icon::register('ToastGlyphs', 'asset://assets/fonts/ToastGlyphs.ttf', ['checkmark-circle' => 0xF0FE]);
 \Pam\Native\System\Toast::message(
     'Link copiado',

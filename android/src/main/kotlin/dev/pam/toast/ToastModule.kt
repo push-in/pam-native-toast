@@ -2,6 +2,7 @@ package dev.pam.toast
 
 import android.app.Activity
 import android.app.Application
+import android.os.Build
 import android.os.Bundle
 import android.content.Context
 import android.os.Handler
@@ -30,6 +31,7 @@ class ToastModule(private val context: Context) : NativeModule, AutoCloseable, A
     override fun invoke(method: String, payload: ByteArray, completion: ModuleCompletion) {
         if (method != "show" || closed) { completion.complete(ModuleResultStatus.FAILURE, byteArrayOf()); return }
         val values = WireMap.decode(payload)
+        if (values.flag("copyConfirmation", false) && systemConfirmsCopy(Build.VERSION.SDK_INT)) { completion.success(); return }
         val message = values.text("message")
         val activity = context as? Activity
         if (values.containsKey("title") && activity != null) {
@@ -80,6 +82,8 @@ class ToastModule(private val context: Context) : NativeModule, AutoCloseable, A
     }
     override fun close() { closed = true; application?.unregisterActivityLifecycleCallbacks(this); main.post { PamInAppToast.dismiss() } }
 }
+/** Android 13+ confirms every clipboard copy itself; a second toast would repeat it. */
+internal fun systemConfirmsCopy(sdk: Int): Boolean = sdk >= Build.VERSION_CODES.TIRAMISU
 private fun ModuleCompletion.success() = complete(ModuleResultStatus.SUCCESS, byteArrayOf())
 private fun Map<String, WireValue>.text(key: String): String = textOrNull(key) ?: ""
 private fun Map<String, WireValue>.textOrNull(key: String): String? = (this[key] as? WireValue.Text)?.value
