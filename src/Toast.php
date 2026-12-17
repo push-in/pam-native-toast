@@ -29,6 +29,10 @@ final class Toast
      * fixed 340 dp card) and a leading `icon`: a packaged `asset://….png`
      * image or a glyph name of the `iconFont` icon font (see `UI\Icon`),
      * tinted with `iconColor` (default: the title color).
+     *
+     * `copyConfirmation` marks a toast that only confirms a clipboard copy:
+     * Android 13 and later already show their own confirmation, so it is
+     * skipped there and still shown on older versions and on iOS.
      */
     public static function message(
         string $title,
@@ -58,6 +62,7 @@ final class Toast
         string $iconFont = 'Ionicons',
         ?int $iconColor = null,
         float $iconSize = 18.0,
+        bool $copyConfirmation = false,
     ): int {
         $values = [
             'title' => $title,
@@ -74,6 +79,9 @@ final class Toast
         ];
         if ($fontFamily !== null && $fontFamily !== '') {
             $values['fontFamily'] = $fontFamily;
+        }
+        if ($copyConfirmation) {
+            $values['copyConfirmation'] = true;
         }
         $values += self::cardStyle(
             $borderColor,

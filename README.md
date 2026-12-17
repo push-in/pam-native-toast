@@ -46,7 +46,7 @@ Toast::message('Saved', 'Changes completed.',
 );
 ```
 
-ARGB colors, fonts, icons, border, radius, dimensions and variants keep the same parameters as the previous core API (`borderColor`, `borderWidth`, `cornerRadius`, `accentWidth`, `elevation`, paddings, `minHeight`, `titleLines`, `fitContent`, `icon`, `iconFont`, `iconColor`, `iconSize`). `ToastType` (`Success`, `Error`, `Info`) and `ToastPosition` (`Top`, `Bottom`) are sequential integer enums starting at 1. You can also call `NativeModules::call('toast', 'show', $values, $callback)` directly.
+ARGB colors, fonts, icons, border, radius, dimensions and variants keep the same parameters as the previous core API (`borderColor`, `borderWidth`, `cornerRadius`, `accentWidth`, `elevation`, paddings, `minHeight`, `titleLines`, `fitContent`, `icon`, `iconFont`, `iconColor`, `iconSize`). Pass `copyConfirmation: true` when the toast only confirms a clipboard copy: Android 13 and later show their own confirmation, so it is skipped there. `ToastType` (`Success`, `Error`, `Info`) and `ToastPosition` (`Top`, `Bottom`) are sequential integer enums starting at 1. You can also call `NativeModules::call('toast', 'show', $values, $callback)` directly.
 
 <a id="platform-support"></a>
 ## <picture><img src=".github/assets/icons/grid.svg" width="22" height="22" alt=""></picture> Platform support
