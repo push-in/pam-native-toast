@@ -20,7 +20,7 @@ Moved out of the PAM Native core in 1.46.6: install it only when your app shows 
 <a id="install"></a>
 ## <picture><img src=".github/assets/icons/terminal.svg" width="22" height="22" alt=""></picture> Install
 
-Inside a PAM Native project (PAM Native 1.46.6 or later):
+Inside a PAM Native project (PAM Native 1.53.1 or later):
 
 ```sh
 pam composer require pushinbr/pam-native-toast
@@ -55,7 +55,7 @@ ARGB colors, fonts, icons, border, radius, dimensions and variants keep the same
 | --- | --- | --- |
 | Android | API 24+ | Kotlin, `androidx.core:core-ktx` 1.17.0 |
 | iOS | 15.0+ | UIKit, CoreText, ImageIO |
-| PAM Native | 1.46.6 to < 2.0.0 | From `pam-native.plugin.json`; PHP 8.5+ |
+| PAM Native | 1.53.1 to < 2.0.0 | From `pam-native.plugin.json`; PHP 8.5+ |
 
 <a id="behavior"></a>
 ## <picture><img src=".github/assets/icons/toast.svg" width="22" height="22" alt=""></picture> Behavior
